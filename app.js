@@ -1,9 +1,9 @@
 import * as GeoTIFF from 'https://cdn.jsdelivr.net/npm/geotiff@2.1.3/+esm';
 
-const UPSTREAM = 'https://storage.googleapis.com/climate-and-sustainability/gem-15/';
+const UPSTREAM = 'https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/';
 // The plain bucket URLs send no CORS headers; the JSON API media endpoint does (incl. Range).
 const API = 'https://storage.googleapis.com/storage/v1/b/climate-and-sustainability/o/';
-const corsUrl = (path) => `${API}${encodeURIComponent('gem-15/' + path)}?alt=media`;
+const corsUrl = (path) => `${API}${encodeURIComponent('gem-15_v1.1.0/' + path)}?alt=media`;
 
 const TILE = 256;
 const MIN_DATA_ZOOM = 7;
@@ -82,7 +82,7 @@ const groupCache = new Map();
 // Lists which cells exist in a group, so no requests are made for cells without data (404s).
 function getGroupCells(group) {
   if (!groupCache.has(group)) {
-    const base = `gem-15/stac/gem-15/${group}/`;
+    const base = `gem-15_v1.1.0/stac/gem-15/${group}/`;
     groupCache.set(
       group,
       (async () => {

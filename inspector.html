@@ -44,7 +44,7 @@
   <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
   <script>
     const API = 'https://storage.googleapis.com/storage/v1/b/climate-and-sustainability/o/';
-    const STAC_PREFIX = 'gem-15/stac/gem-15/';
+    const STAC_PREFIX = 'gem-15_v1.1.0/stac/gem-15/';
     const mediaUrl = (object) => `${API}${encodeURIComponent(object)}?alt=media`;
     const listUrl = (prefix, token) =>
       `${API}?prefix=${encodeURIComponent(prefix)}&delimiter=/&fields=prefixes,nextPageToken` +
