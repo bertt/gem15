@@ -6,6 +6,10 @@ STAC catalog (**version 1.1.0**, see [Versions](#versions)). DTM/DSM Cloud-Optim
 colored with a hypsometric tint (green lowlands, yellow/orange hills, brown mountains,
 white peaks) and optionally hillshaded.
 
+[![GEM-15 Terrain Viewer: 3D terrain of Tenerife with hillshade](docs/viewer-3d.png)](https://bertt.github.io/gem15/)
+
+*Viewer with 3D terrain and hillshade. Live: <https://bertt.github.io/gem15/>*
+
 ## About the data: how Google made GEM-15
 
 GEM-15 is an experimental near-global elevation dataset at 15 m grid spacing, derived by Google Research from
