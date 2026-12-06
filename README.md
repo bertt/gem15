@@ -56,6 +56,35 @@ Observed in the bucket (2026-12-06):
 | DSM size | 9.38 TiB | 8.51 TiB |
 | DTM size | 1.81 TiB | 1.82 TiB |
 | STAC layout | `gem-15/stac/gem-15/<group>/<cell>/<cell>.json` | same, under `gem-15_v1.1.0/` |
+### Understanding the accuracy metrics (RMSE)
+
+Google validates GEM-15 against reference data that is more accurate than the satellite product: **aerial LiDAR**
+(laser scanning from aircraft, 9 datasets, ~100 M pixels), **GEDI** (spaceborne LiDAR) and **GNSS CORS** stations
+(4,071 fixed GPS reference stations). For each reference point the difference between GEM-15 and the reference
+height is computed, and summarised as:
+
+- **RMSE** (root mean square error): the typical error in metres. Errors are squared before averaging, so large
+  outliers (e.g. tall buildings, dense forest) weigh heavily. Lower is better.
+- **DRMSE**: RMSE after removing the mean offset (bias), so it shows the random error only.
+- **NMAD** (normalized median absolute deviation): a robust spread that ignores outliers.
+
+*DSM* is compared with the surface (including buildings and trees), *DTM* with the bare earth. Example: a DSM RMSE of
+4.45 m means GEM-15 surface heights deviate from LiDAR by roughly 4.5 m (root mean square).
+
+**Trend v1.0 → v1.1** (RMSE in m, from the Google catalog entry; Copernicus GLO-30 / FABDEM baselines not shown):
+
+| Surface | Benchmark | v1.0 | v1.1 | Change |
+|---|---|---|---|---|
+| DSM | Aerial LiDAR (9 datasets) | 5.03 | 4.45 | −12% |
+| DSM | GEDI (global) | 10.06 | 10.02 | −0.4% |
+| DSM | GNSS CORS 2025 | 7.10 | 6.26 | −12% |
+| DTM | Aerial LiDAR (9 datasets) | 6.40 | 2.20 | −66% |
+| DTM | GEDI (global) | 5.50 | 3.31 | −40% |
+
+The DSM improves modestly, while the DTM improves strongly: v1.0's DTM was *worse* than the FABDEM baseline
+(6.40 m vs 4.22 m on LiDAR), and v1.1 is now clearly better (2.20 m). The same pattern holds for DRMSE and NMAD.
+Caveats from Google: GEDI is an *input* of the v1.1 DTM model (so not an independent check), and the model was
+trained on US 3DEP data, so the non-US LiDAR benchmarks are geographically out-of-region.
 ## How it works
 
 - `app.js` registers a custom MapLibre protocol (`gem://`) that renders 256 px raster tiles on demand.
